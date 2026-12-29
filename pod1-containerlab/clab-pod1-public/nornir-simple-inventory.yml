@@ -4,6 +4,21 @@ access1:
     password: 
     platform: linux
     hostname: 172.20.20.2
+access10:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.30
+access11:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.24
+access12:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.25
 access2:
     username: 
     password: 
@@ -19,21 +34,66 @@ access4:
     password: 
     platform: linux
     hostname: 172.20.20.11
-dist:
+access5:
     username: 
     password: 
     platform: linux
-    hostname: 172.20.20.4
+    hostname: 172.20.20.14
+access6:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.19
+access7:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.21
+access8:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.22
+access9:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.29
+dist1:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.7
 dist2:
     username: 
     password: 
     platform: linux
     hostname: 172.20.20.12
+dist3:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.20
 host1:
     username: 
     password: 
     platform: linux
     hostname: 172.20.20.5
+host10:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.26
+host11:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.28
+host12:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.31
 host2:
     username: 
     password: 
@@ -49,13 +109,43 @@ host4:
     password: 
     platform: linux
     hostname: 172.20.20.13
-spine:
+host5:
     username: 
     password: 
     platform: linux
-    hostname: 172.20.20.7
+    hostname: 172.20.20.17
+host6:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.23
+host7:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.18
+host8:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.15
+host9:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.27
+spine1:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.4
 spine2:
     username: 
     password: 
     platform: linux
     hostname: 172.20.20.8
+spine3:
+    username: 
+    password: 
+    platform: linux
+    hostname: 172.20.20.16

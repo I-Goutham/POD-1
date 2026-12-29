@@ -9,25 +9,61 @@ all:
       hosts:
         clab-pod1-public-access1:
           ansible_host: 172.20.20.2
+        clab-pod1-public-access10:
+          ansible_host: 172.20.20.30
+        clab-pod1-public-access11:
+          ansible_host: 172.20.20.24
+        clab-pod1-public-access12:
+          ansible_host: 172.20.20.25
         clab-pod1-public-access2:
           ansible_host: 172.20.20.3
         clab-pod1-public-access3:
           ansible_host: 172.20.20.10
         clab-pod1-public-access4:
           ansible_host: 172.20.20.11
-        clab-pod1-public-dist:
-          ansible_host: 172.20.20.4
+        clab-pod1-public-access5:
+          ansible_host: 172.20.20.14
+        clab-pod1-public-access6:
+          ansible_host: 172.20.20.19
+        clab-pod1-public-access7:
+          ansible_host: 172.20.20.21
+        clab-pod1-public-access8:
+          ansible_host: 172.20.20.22
+        clab-pod1-public-access9:
+          ansible_host: 172.20.20.29
+        clab-pod1-public-dist1:
+          ansible_host: 172.20.20.7
         clab-pod1-public-dist2:
           ansible_host: 172.20.20.12
+        clab-pod1-public-dist3:
+          ansible_host: 172.20.20.20
         clab-pod1-public-host1:
           ansible_host: 172.20.20.5
+        clab-pod1-public-host10:
+          ansible_host: 172.20.20.26
+        clab-pod1-public-host11:
+          ansible_host: 172.20.20.28
+        clab-pod1-public-host12:
+          ansible_host: 172.20.20.31
         clab-pod1-public-host2:
           ansible_host: 172.20.20.6
         clab-pod1-public-host3:
           ansible_host: 172.20.20.9
         clab-pod1-public-host4:
           ansible_host: 172.20.20.13
-        clab-pod1-public-spine:
-          ansible_host: 172.20.20.7
+        clab-pod1-public-host5:
+          ansible_host: 172.20.20.17
+        clab-pod1-public-host6:
+          ansible_host: 172.20.20.23
+        clab-pod1-public-host7:
+          ansible_host: 172.20.20.18
+        clab-pod1-public-host8:
+          ansible_host: 172.20.20.15
+        clab-pod1-public-host9:
+          ansible_host: 172.20.20.27
+        clab-pod1-public-spine1:
+          ansible_host: 172.20.20.4
         clab-pod1-public-spine2:
           ansible_host: 172.20.20.8
+        clab-pod1-public-spine3:
+          ansible_host: 172.20.20.16

@@ -1,25 +1,35 @@
 name: pod1-public
 topology:
   nodes:
-    spine:
+    spine1:
       kind: linux
       image: frrouting/frr:latest
-      binds: [configs/spine.conf:/etc/frr/frr.conf, configs/daemons:/etc/frr/daemons, configs/vtysh.conf:/etc/frr/vtysh.conf]
+      binds: [configs/spine1.conf:/etc/frr/frr.conf, configs/daemons:/etc/frr/daemons, configs/vtysh.conf:/etc/frr/vtysh.conf]
       exec: ["sysctl -w net.ipv4.ip_forward=1"]
     spine2:
       kind: linux
       image: frrouting/frr:latest
       binds: [configs/spine2.conf:/etc/frr/frr.conf, configs/daemons:/etc/frr/daemons, configs/vtysh.conf:/etc/frr/vtysh.conf]
       exec: ["sysctl -w net.ipv4.ip_forward=1"]
-    dist:
+    spine3:
       kind: linux
       image: frrouting/frr:latest
-      binds: [configs/dist.conf:/etc/frr/frr.conf, configs/daemons:/etc/frr/daemons, configs/vtysh.conf:/etc/frr/vtysh.conf]
+      binds: [configs/spine3.conf:/etc/frr/frr.conf, configs/daemons:/etc/frr/daemons, configs/vtysh.conf:/etc/frr/vtysh.conf]
+      exec: ["sysctl -w net.ipv4.ip_forward=1"]
+    dist1:
+      kind: linux
+      image: frrouting/frr:latest
+      binds: [configs/dist1.conf:/etc/frr/frr.conf, configs/daemons:/etc/frr/daemons, configs/vtysh.conf:/etc/frr/vtysh.conf]
       exec: ["sysctl -w net.ipv4.ip_forward=1", "ip link add br10 type bridge && ip link set br10 up && ip link add vxlan10 type vxlan id 10010 dstport 4789 local 10.1.0.2 nolearning && ip link set vxlan10 master br10 && ip link set vxlan10 up"]
     dist2:
       kind: linux
       image: frrouting/frr:latest
       binds: [configs/dist2.conf:/etc/frr/frr.conf, configs/daemons:/etc/frr/daemons, configs/vtysh.conf:/etc/frr/vtysh.conf]
+      exec: ["sysctl -w net.ipv4.ip_forward=1"]
+    dist3:
+      kind: linux
+      image: frrouting/frr:latest
+      binds: [configs/dist3.conf:/etc/frr/frr.conf, configs/daemons:/etc/frr/daemons, configs/vtysh.conf:/etc/frr/vtysh.conf]
       exec: ["sysctl -w net.ipv4.ip_forward=1"]
     access1:
       kind: linux
@@ -41,6 +51,46 @@ topology:
       image: frrouting/frr:latest
       binds: [configs/access4.conf:/etc/frr/frr.conf, configs/daemons:/etc/frr/daemons, configs/vtysh.conf:/etc/frr/vtysh.conf]
       exec: ["sysctl -w net.ipv4.ip_forward=1"]
+    access5:
+      kind: linux
+      image: frrouting/frr:latest
+      binds: [configs/access5.conf:/etc/frr/frr.conf, configs/daemons:/etc/frr/daemons, configs/vtysh.conf:/etc/frr/vtysh.conf]
+      exec: ["sysctl -w net.ipv4.ip_forward=1"]
+    access6:
+      kind: linux
+      image: frrouting/frr:latest
+      binds: [configs/access6.conf:/etc/frr/frr.conf, configs/daemons:/etc/frr/daemons, configs/vtysh.conf:/etc/frr/vtysh.conf]
+      exec: ["sysctl -w net.ipv4.ip_forward=1"]
+    access7:
+      kind: linux
+      image: frrouting/frr:latest
+      binds: [configs/access7.conf:/etc/frr/frr.conf, configs/daemons:/etc/frr/daemons, configs/vtysh.conf:/etc/frr/vtysh.conf]
+      exec: ["sysctl -w net.ipv4.ip_forward=1"]
+    access8:
+      kind: linux
+      image: frrouting/frr:latest
+      binds: [configs/access8.conf:/etc/frr/frr.conf, configs/daemons:/etc/frr/daemons, configs/vtysh.conf:/etc/frr/vtysh.conf]
+      exec: ["sysctl -w net.ipv4.ip_forward=1"]
+    access9:
+      kind: linux
+      image: frrouting/frr:latest
+      binds: [configs/access9.conf:/etc/frr/frr.conf, configs/daemons:/etc/frr/daemons, configs/vtysh.conf:/etc/frr/vtysh.conf]
+      exec: ["sysctl -w net.ipv4.ip_forward=1"]
+    access10:
+      kind: linux
+      image: frrouting/frr:latest
+      binds: [configs/access10.conf:/etc/frr/frr.conf, configs/daemons:/etc/frr/daemons, configs/vtysh.conf:/etc/frr/vtysh.conf]
+      exec: ["sysctl -w net.ipv4.ip_forward=1"]
+    access11:
+      kind: linux
+      image: frrouting/frr:latest
+      binds: [configs/access11.conf:/etc/frr/frr.conf, configs/daemons:/etc/frr/daemons, configs/vtysh.conf:/etc/frr/vtysh.conf]
+      exec: ["sysctl -w net.ipv4.ip_forward=1"]
+    access12:
+      kind: linux
+      image: frrouting/frr:latest
+      binds: [configs/access12.conf:/etc/frr/frr.conf, configs/daemons:/etc/frr/daemons, configs/vtysh.conf:/etc/frr/vtysh.conf]
+      exec: ["sysctl -w net.ipv4.ip_forward=1"]
     host1:
       kind: linux
       image: alpine:latest
@@ -57,15 +107,48 @@ topology:
       kind: linux
       image: alpine:latest
       exec: ["ip addr add 172.16.1.14/24 dev eth1", "ip link set eth1 up"]
+    host5:
+      kind: linux
+      image: alpine:latest
+      exec: ["ip addr add 172.16.2.11/24 dev eth1", "ip link set eth1 up"]
+    host6:
+      kind: linux
+      image: alpine:latest
+      exec: ["ip addr add 172.16.2.12/24 dev eth1", "ip link set eth1 up"]
+    host7:
+      kind: linux
+      image: alpine:latest
+      exec: ["ip addr add 172.16.2.13/24 dev eth1", "ip link set eth1 up"]
+    host8:
+      kind: linux
+      image: alpine:latest
+      exec: ["ip addr add 172.16.2.14/24 dev eth1", "ip link set eth1 up"]  
+    host9:
+      kind: linux
+      image: alpine:latest
+      exec: ["ip addr add 172.16.3.11/24 dev eth1", "ip link set eth1 up"]
+    host10:
+      kind: linux
+      image: alpine:latest
+      exec: ["ip addr add 172.16.3.12/24 dev eth1", "ip link set eth1 up"]
+    host11:
+      kind: linux
+      image: alpine:latest
+      exec: ["ip addr add 172.16.3.13/24 dev eth1", "ip link set eth1 up"]
+    host12:
+      kind: linux
+      image: alpine:latest
+      exec: ["ip addr add 172.16.3.14/24 dev eth1", "ip link set eth1 up"] 
+    
   links:
-    - endpoints: ["spine:eth1", "dist:eth1"]
-    - endpoints: ["spine:eth2", "dist2:eth1"]
-    - endpoints: ["spine2:eth1", "dist:eth6"]
+    - endpoints: ["spine1:eth1", "dist1:eth1"]
+    - endpoints: ["spine1:eth2", "dist2:eth1"]
+    - endpoints: ["spine2:eth1", "dist1:eth6"]
     - endpoints: ["spine2:eth2", "dist2:eth6"]
-    - endpoints: ["dist:eth2", "access1:eth1"]
-    - endpoints: ["dist:eth3", "access2:eth1"]
-    - endpoints: ["dist:eth4", "access3:eth1"]
-    - endpoints: ["dist:eth5", "access4:eth1"]
+    - endpoints: ["dist1:eth2", "access1:eth1"]
+    - endpoints: ["dist1:eth3", "access2:eth1"]
+    - endpoints: ["dist1:eth4", "access3:eth1"]
+    - endpoints: ["dist1:eth5", "access4:eth1"]
     - endpoints: ["dist2:eth2", "access1:eth3"]
     - endpoints: ["dist2:eth3", "access2:eth3"]
     - endpoints: ["dist2:eth4", "access3:eth3"]
@@ -74,3 +157,32 @@ topology:
     - endpoints: ["access2:eth2", "host2:eth1"]
     - endpoints: ["access3:eth2", "host3:eth1"]
     - endpoints: ["access4:eth2", "host4:eth1"]
+    - endpoints: ["spine3:eth1", "dist1:eth7"]
+    - endpoints: ["spine3:eth2", "dist2:eth7"]
+    - endpoints: ["spine1:eth3", "dist3:eth1"]
+    - endpoints: ["spine2:eth3", "dist3:eth2"]
+    - endpoints: ["spine3:eth3", "dist3:eth3"]
+    - endpoints: ["dist1:eth8", "access5:eth1"]
+    - endpoints: ["dist1:eth9", "access6:eth1"]
+    - endpoints: ["dist1:eth10", "access7:eth1"]
+    - endpoints: ["dist1:eth11", "access8:eth1"]
+    - endpoints: ["dist3:eth4", "access5:eth3"]
+    - endpoints: ["dist3:eth5", "access6:eth3"]
+    - endpoints: ["dist3:eth6", "access7:eth3"]
+    - endpoints: ["dist3:eth7", "access8:eth3"]
+    - endpoints: ["access5:eth2", "host5:eth1"]
+    - endpoints: ["access6:eth2", "host6:eth1"]
+    - endpoints: ["access7:eth2", "host7:eth1"]
+    - endpoints: ["access8:eth2", "host8:eth1"]
+    - endpoints: ["dist2:eth8", "access9:eth1"]
+    - endpoints: ["dist2:eth9", "access10:eth1"]
+    - endpoints: ["dist2:eth10", "access11:eth1"]
+    - endpoints: ["dist2:eth11", "access12:eth1"]
+    - endpoints: ["dist3:eth8", "access9:eth3"]
+    - endpoints: ["dist3:eth9", "access10:eth3"]
+    - endpoints: ["dist3:eth10", "access11:eth3"]
+    - endpoints: ["dist3:eth11", "access12:eth3"]
+    - endpoints: ["access9:eth2", "host9:eth1"]
+    - endpoints: ["access10:eth2", "host10:eth1"]
+    - endpoints: ["access11:eth2", "host11:eth1"]
+    - endpoints: ["access12:eth2", "host12:eth1"]

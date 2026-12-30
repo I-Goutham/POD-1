@@ -37,6 +37,8 @@ all:
           ansible_host: 172.20.20.12
         clab-pod1-public-dist3:
           ansible_host: 172.20.20.20
+        clab-pod1-public-fw1:
+          ansible_host: 172.20.20.32
         clab-pod1-public-host1:
           ansible_host: 172.20.20.5
         clab-pod1-public-host10:

@@ -139,7 +139,10 @@ topology:
       kind: linux
       image: alpine:latest
       exec: ["ip addr add 172.16.3.14/24 dev eth1", "ip link set eth1 up"] 
-    
+    fw1:
+      kind: linux
+      image: frrouting/frr:latest
+      exec: ["sysctl -w net.ipv4.ip_forward=1", "ip addr add 172.16.1.1/24 dev eth1", "ip link set eth1 up", "ip addr add 172.16.2.1/24 dev eth2", "ip link set eth2 up", "ip addr add 172.16.3.1/24 dev eth3", "ip link set eth3 up"]    
   links:
     - endpoints: ["spine1:eth1", "dist1:eth1"]
     - endpoints: ["spine1:eth2", "dist2:eth1"]
@@ -186,3 +189,6 @@ topology:
     - endpoints: ["access10:eth2", "host10:eth1"]
     - endpoints: ["access11:eth2", "host11:eth1"]
     - endpoints: ["access12:eth2", "host12:eth1"]
+    - endpoints: ["access1:eth4", "fw1:eth1"]
+    - endpoints: ["access5:eth4", "fw1:eth2"]
+    - endpoints: ["access9:eth4", "fw1:eth3"]
